@@ -1,46 +1,59 @@
 # BlocNotes
 
-تطبيق ملاحظات احترافي لأندرويد مبني بـ **Kotlin + Jetpack Compose** معمارية **Bloc/MVI** (Unidirectional Data Flow).
+A professional Android notes app built with **Kotlin** and **Jetpack Compose**, following the **Bloc/MVI** architecture (Unidirectional Data Flow).
 
-## الميزات
+![BlocNotes screenshot](docs/screenshot.png)
 
-- إنشاء / تعديل / حذف الملاحظات
-- بحث فوري في العنوان والمحتوى
-- تثبيت (Pin) وأرشفة (Archive) الملاحظات
-- تصنيفات: Personal · Work · Study · Ideas
-- 6 ألوان مخصصة لكل ملاحظة
-- حفظ محلي دائم عبر **Room** (offline-first)
-- واجهة Material 3 responsiveGrid
-- طبقة مزامنة سحابية جاهزة للربط (`CloudSyncDataSource`)
+## Features
 
-## المعمارية (Bloc Pattern)
+- Create / edit / delete notes
+- Instant search across title and content
+- Pin and archive notes
+- Categories: Personal · Work · Study · Ideas
+- 6 custom colors per note
+- Persistent local storage via **Room** (offline-first)
+- Responsive Material 3 grid UI
+- Cloud sync layer ready to plug in (`CloudSyncDataSource` → **Firebase Firestore**)
+
+## Architecture (Bloc Pattern)
 
 ```
 UI (Compose) ──Event──> Bloc ──reduce──> State ──> UI
                               │
                               └──> Repository ──> Room DB
+                                                   └──> Firestore (sync)
 ```
 
-- `NotesBloc` — يدير قائمة الملاحظات (بحث، تصنيف، أرشيف، pin، حذف)
-- `EditorBloc` — يدير حالة محرر الملاحظة (مسودة، حفظ، حذف)
-- `NotesReducer` / `EditorReducer` — دوال pure قابلة للاختبار
-- `NoteRepository` — الواجهة الوحيدة للبيانات، Room
+- `NotesBloc` — manages the notes list (search, category, archive, pin, delete)
+- `EditorBloc` — manages the note editor draft state (save, delete, dismiss)
+- `NotesReducer` / `EditorReducer` — pure, unit-testable functions
+- `NoteRepository` — single data source interface; Room is the source of truth,
+  Firestore syncs in the background (last-write-wins by `updatedAt`)
 
-## التشغيل
+## Tech Stack
+
+Kotlin · Jetpack Compose · Material 3 · Room · Navigation Compose ·
+Kotlinx Coroutines · Firebase Firestore · Gradle Kotlin DSL · JUnit4
+
+## Getting Started
 
 ```bash
-./gradlew assembleDebug     # بناء APK
-./gradlew testDebugUnitTest # تشغيل الاختبارات
+./gradlew assembleDebug      # build APK
+./gradlew testDebugUnitTest  # run unit tests
+./gradlew installDebug       # install on a connected device/emulator
 ```
 
-المشروع يتطلب Android SDK (compileSdk 35) — يُقرأ المسار من `local.properties`.
+Requires Android SDK (compileSdk 35) — path configured in `local.properties`.
+Firebase config is provided via `app/google-services.json`; Firestore rules
+are in `firestore.rules` (deploy with `firebase deploy --only firestore:rules`).
 
-## الاختبارات
+## Tests
 
-7 اختبارات Unit تغطي:
-- فلترة البحث والتصنيف والأرشيف
-- ترتيب التثبيت والأحدث
-- الـ Reducers
-- تكامل الـ Bloc مع Repository (pin / delete / emission)
+7 unit tests covering:
 
-النتيجة: **7/7 ناجحة** — `app/build/reports/tests/testDebugUnitTest/index.html`
+- Search / category / archive filtering
+- Pin-first then recency sorting
+- Reducer state transitions
+- Bloc ↔ Repository integration (pin / delete / emission)
+
+Result: **7/7 passing** — see `app/build/reports/tests/testDebugUnitTest/index.html`
