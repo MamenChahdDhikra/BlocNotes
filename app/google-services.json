@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "601963395221",
+    "project_id": "blocnotes-be41c",
+    "storage_bucket": "blocnotes-be41c.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:601963395221:android:a4483b29196194ec55439c",
+        "android_client_info": {
+          "package_name": "com.chahd.blocnotes"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCnpMKKmRxaQiWWorOOa3TKT9F9fKAksfs"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
