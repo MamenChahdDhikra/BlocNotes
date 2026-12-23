@@ -1,5 +1,8 @@
 # BlocNotes
 
+[![Android CI](https://github.com/MamenChahdDhikra/BlocNotes/actions/workflows/android-ci.yml/badge.svg)](https://github.com/MamenChahdDhikra/BlocNotes/actions/workflows/android-ci.yml)
+[![Release](https://img.shields.io/github/v/release/MamenChahdDhikra/BlocNotes)](https://github.com/MamenChahdDhikra/BlocNotes/releases)
+
 A professional Android notes app built with **Kotlin** and **Jetpack Compose**, following the **Bloc/MVI** architecture (Unidirectional Data Flow).
 
 ![BlocNotes screenshot](docs/screenshot.png)
